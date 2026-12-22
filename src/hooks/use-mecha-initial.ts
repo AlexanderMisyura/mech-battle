@@ -11,6 +11,7 @@ export function useMechaInitial() {
   const controllerRef = useRef<AbortController | null>(null);
 
   useEffect(() => {
+    let aborted = false;
     const fetchMechas = async () => {
       controllerRef.current?.abort();
       controllerRef.current = new AbortController();
@@ -31,23 +32,30 @@ export function useMechaInitial() {
           throw new Error('Data error');
         }
 
-        setError('');
-        setMechas(mechas);
+        if (!aborted) {
+          setError('');
+          setMechas(mechas);
+        }
       } catch (error) {
         if (error instanceof Error && error.name === 'AbortError') {
           return;
         }
-        setError(error instanceof Error ? error.message : 'Unknown error');
+        if (!aborted) {
+          setError(error instanceof Error ? error.message : 'Unknown error');
+        }
       } finally {
         // await new Promise((resolve) => setTimeout(resolve, 2000));
-        if (!controllerRef.current.signal.aborted) {
+        if (!aborted) {
           setIsLoading(false);
         }
       }
     };
 
     fetchMechas();
-    return () => controllerRef.current?.abort();
+    return () => {
+      controllerRef.current?.abort();
+      aborted = true;
+    };
   }, []);
 
   return { isLoading, setIsLoading, error, setError, mechas, setMechas };
