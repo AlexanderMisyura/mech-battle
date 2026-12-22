@@ -98,6 +98,7 @@ export function MechaGraph({ mechas, isLoading }: MechaSystemMapProps) {
   return (
     <Dialog>
       <DialogTrigger
+        data-variant="nominal"
         className="eu-btn pointer-events-auto"
         onClick={() => playSfx('click')}
         disabled={isLoading || mechas.length <= 0}
