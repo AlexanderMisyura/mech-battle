@@ -44,7 +44,6 @@ export function useMechaInitial() {
           setError(error instanceof Error ? error.message : 'Unknown error');
         }
       } finally {
-        // await new Promise((resolve) => setTimeout(resolve, 2000));
         if (!aborted) {
           setIsLoading(false);
         }

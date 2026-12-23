@@ -66,7 +66,6 @@ export function useMechaAddPair({
       }
       setError(error instanceof Error ? error.message : 'Unknown error');
     } finally {
-      // await new Promise((resolve) => setTimeout(resolve, 2000));
       if (!controllerRef.current.signal.aborted) {
         setIsLoading(false);
       }
