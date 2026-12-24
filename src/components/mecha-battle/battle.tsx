@@ -1,0 +1,125 @@
+import { useState } from 'react';
+import type { Mecha, VerificationState } from '../../types/mecha';
+import { getRandomMechaId, verifyString } from '../../utils/hmac';
+import { playSfx } from '@/components/evangelion/sfx';
+import { DialogClose } from '@ui-sdk/react/dialog';
+import { Button } from '@ui-sdk/react/button';
+import { useGenerateHMAC } from '../../hooks/use-generate-hmac';
+import { BattleMap } from './battle-map';
+import { BattleList } from './battle-list';
+import { getBattleResult } from '../../utils/calculate-effectiveness';
+import { BattleConfirmFooter } from './battle-confirm-footer';
+import { cn } from 'cn';
+import { BattleTitle } from './battle-title';
+import { Verification } from './verification';
+
+type BattlePhaseProps = {
+  mechas: Mecha[];
+  isWebGLSupported: boolean;
+  setIsBattleOpen: React.Dispatch<React.SetStateAction<boolean>>;
+};
+
+export function Battle({
+  mechas,
+  isWebGLSupported,
+  setIsBattleOpen,
+}: BattlePhaseProps) {
+  const [opponentMechId] = useState<string>(() => getRandomMechaId(mechas));
+  const [pilotMechId, setPilotMechId] = useState<string | null>(null);
+  const { isGenerating, key, buffer, signature } =
+    useGenerateHMAC(opponentMechId);
+  const [result, setResult] = useState<string | null>(null);
+  const [verificationInput, setVerificationInput] = useState(opponentMechId);
+  const [verification, setVerification] =
+    useState<VerificationState>('indeterminate');
+
+  const confirmResult = () => {
+    if (!pilotMechId) return;
+
+    const battleResult = getBattleResult({
+      pilotMechId,
+      opponentMechId,
+      mechas,
+    });
+
+    setResult(battleResult);
+  };
+
+  const verify = async () => {
+    if (!key || !signature) return;
+    const isVerified = await verifyString(key, verificationInput, signature);
+    setVerification(isVerified ? 'valid' : 'invalid');
+  };
+
+  if (isGenerating) {
+    return <div className="text-center py-8">INITIALIZING...</div>;
+  }
+
+
+  return (
+    <>
+      <BattleTitle result={result} />
+      <p className="text-xs text-gray-400 font-mono text-balance">
+        Your opponent's choice has been encoded and signed with an HMAC key.
+        Signature:
+      </p>
+      <p className="text-xs text-gray-400 font-mono">
+        {signature && `${buffer}...[${signature.byteLength} bytes total]`}
+      </p>
+      <div>
+        {!result && (
+          <div className="text-lg">
+            SELECT YOUR MECH ON THE {isWebGLSupported ? 'MAP' : 'LIST'}
+          </div>
+        )}
+      </div>
+      {isWebGLSupported && !result && (
+        <BattleMap mechas={mechas} setPilotMechId={setPilotMechId} />
+      )}
+      {!isWebGLSupported && !result && (
+        <BattleList mechas={mechas} setPilotMechId={setPilotMechId} />
+      )}
+      {result && (
+        <Verification
+          opponentMechId={opponentMechId}
+          pilotMechId={pilotMechId}
+          mechas={mechas}
+          input={verificationInput}
+          verification={verification}
+          setVerificationInput={setVerificationInput}
+          verify={verify}
+        />
+      )}
+      <div
+        className={cn(
+          'gap-2 pt-2',
+          result ? 'flex justify-center' : 'grid grid-cols-3',
+        )}
+      >
+        <div className="content-center">
+          <DialogClose
+            className="eu-btn pointer-events-auto"
+            onClick={() => {
+              setIsBattleOpen(false);
+              playSfx('click');
+            }}
+          >
+            CLOSE
+          </DialogClose>
+        </div>
+        {!result && (
+          <BattleConfirmFooter
+            mechas={mechas}
+            onConfirm={confirmResult}
+            pilotMechId={pilotMechId}
+          />
+        )}
+        {result && (
+          <Button className="eu-btn" onClick={verify}>
+            VERIFY
+          </Button>
+        )}
+      </div>
+    </>
+  );
+}
