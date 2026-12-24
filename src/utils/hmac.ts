@@ -17,7 +17,7 @@ export async function signString(key: CryptoKey, value: string) {
   return { signature, buffer };
 }
 
-async function verifyString(
+export async function verifyString(
   key: CryptoKey,
   string: string,
   signature: ArrayBuffer,
