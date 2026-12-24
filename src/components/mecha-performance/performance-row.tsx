@@ -38,11 +38,11 @@ export function PerformanceRow({
           className="eu-input"
           value={mecha.name}
           required={true}
-          onChange={(e) => {
+          onValueChange={(value) => {
             playSfx('cut');
             setMechas((mechas) =>
               mechas.map((m) =>
-                m.id === mecha.id ? { id: m.id, name: e.target.value } : m,
+                m.id === mecha.id ? { id: m.id, name: value } : m,
               ),
             );
           }}

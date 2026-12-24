@@ -54,15 +54,15 @@ export function MechaPerformance({
         className="eu-btn pointer-events-auto eu"
         onClick={() => playSfx('click')}
       >
-        REALLOCATE MECH PERFORMANCE
+        REALLOCATE MECHS PERFORMANCE
       </DialogTrigger>
       <DialogBackdrop className="eu-dialog-backdrop" />
       <DialogContent className="eu-dialog pointer-events-auto p-4">
         <DialogTitle className="eu-sm-title-jp mb-2">
           MECH PERFORMANCE
         </DialogTitle>
-        <div className="max-h-[70dvh] overflow-y-auto">
-          <table className="eu-table">
+        <div className="eu-table-wrap max-h-[70dvh] overflow-y-auto">
+          <table className="eu-table text-left">
             <thead>
               <tr>
                 <th>INDEX</th>
@@ -148,6 +148,13 @@ export function MechaPerformance({
             LINK PAIR
           </Button>
           <Button
+            title={
+              mechas.length - selected.length < MECHA_MIN_UNITS
+                ? '3 is the minimum number of linked mechs'
+                : selected.length % 2 !== 0
+                  ? 'The number of mechs to be unlinked must be a multiple of two'
+                  : ''
+            }
             disabled={
               isLoading ||
               selected.length === 0 ||
