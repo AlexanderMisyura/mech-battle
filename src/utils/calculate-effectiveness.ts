@@ -1,5 +1,5 @@
 import type { Mecha } from '../types/mecha';
-import { BATTLE_RESULT } from '../types/constants';
+import { BATTLE_RESULT } from '../constants';
 
 export function calculateEffectiveness(length: number, center: number) {
   const halfLength = Math.floor(length / 2);

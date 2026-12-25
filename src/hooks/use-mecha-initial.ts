@@ -1,7 +1,7 @@
 import { useRef, useState, useEffect } from 'react';
 import type { Mecha } from '../types/mecha';
 import { validateMechasArray } from '../utils/validate';
-import { BASE_URL, INIT_MECHA_QUERY } from '../types/constants';
+import { BASE_URL, INIT_MECHA_QUERY } from '../constants';
 
 export function useMechaInitial() {
   const [isLoading, setIsLoading] = useState<boolean>(false);

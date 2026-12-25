@@ -1,5 +1,5 @@
 import { DialogTitle } from '@ui-sdk/react/dialog';
-import { BATTLE_RESULT } from '../../types/constants';
+import { BATTLE_RESULT } from '../../constants';
 import { cn } from 'cn';
 
 export function BattleTitle({ result }: { result: string | null }) {

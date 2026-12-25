@@ -11,7 +11,7 @@ import type { Mecha } from '../../types/mecha';
 import { PerformanceRow } from './performance-row';
 import { playSfx } from '@/components/evangelion/sfx';
 import { useMechaAddPair } from '../../hooks/use-mecha-add-pair';
-import { MECHA_MAX_UNITS, MECHA_MIN_UNITS } from '../../types/constants';
+import { MECHA_MAX_UNITS, MECHA_MIN_UNITS } from '../../constants';
 import { useState } from 'react';
 import { calculateEffectiveness } from '../../utils/calculate-effectiveness';
 import { DragDropProvider } from '@dnd-kit/react';

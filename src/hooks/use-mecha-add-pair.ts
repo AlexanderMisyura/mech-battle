@@ -1,7 +1,7 @@
 import { useRef } from 'react';
 import type { Mecha } from '../types/mecha';
 import { validateMechasArray } from '../utils/validate';
-import { BASE_URL } from '../types/constants';
+import { BASE_URL } from '../constants';
 import { random } from '../utils/hmac';
 
 type UseMechaAddPairProps = {
@@ -17,7 +17,6 @@ export function useMechaAddPair({
   setIsLoading,
   setError,
 }: UseMechaAddPairProps) {
-
   const controllerRef = useRef<AbortController | null>(null);
 
   const addMechaPair = async () => {

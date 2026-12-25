@@ -1,0 +1,13 @@
+/// <reference types="vite-plugin-svg-sprite/typings/react" />
+/// <reference types="vite/client" />
+interface ViteTypeOptions {
+  strictImportMetaEnv: unknown;
+}
+
+interface ImportMetaEnv {
+  readonly VITE_LLM_API_KEY: string;
+}
+
+interface ImportMeta {
+  readonly env: ImportMetaEnv;
+}
