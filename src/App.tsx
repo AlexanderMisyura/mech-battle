@@ -8,6 +8,7 @@ import { MechaPerformance } from './components/mecha-performance/mecha-performan
 import { MechaBattleWrapper } from './components/mecha-battle/mecha-battle-wrapper';
 import { detectWebGL } from './utils/detect-webgl';
 import { AlertMessage } from './components/alert-message';
+import { Assistant } from './components/assistant';
 
 setSfxEnabled(true);
 
@@ -57,6 +58,7 @@ function App() {
                 setError={setError}
               />
               <MechaGraph isLoading={isLoading} mechas={mechas} />
+              <Assistant mechas={mechas} />
             </div>
           ),
         }}
