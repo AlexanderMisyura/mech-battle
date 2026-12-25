@@ -23,7 +23,7 @@ function App() {
       </div>
     );
     const subtitle =
-      !isLoading && !error && 'then select a mech you want to pilot on the map';
+      !isLoading && !error && `then select a mech you want to pilot on the ${webglSupport.supported ? 'map' : 'list'}`;
 
   return (
     <>
