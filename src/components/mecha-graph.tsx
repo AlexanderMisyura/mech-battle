@@ -45,19 +45,22 @@ export function MechaGraph({ mechas, isLoading }: MechaSystemMapProps) {
     {
       id: `center-${safeCenterIndex}`,
       label: mechas[safeCenterIndex].name,
-      value: mechas[safeCenterIndex].id,
+      value: `ID - ${mechas[safeCenterIndex].id}`,
+      code: mechas[safeCenterIndex].id,
     },
     ...effectiveIndices.map((idx) => ({
       id: `effective-${idx}`,
       label: mechas[idx].name,
       group: 'effective',
       status: statuses.ok,
+      value: mechas[idx].id,
     })),
     ...vulnerableIndices.map((idx) => ({
       id: `vulnerable-${idx}`,
       label: mechas[idx].name,
       group: 'vulnerable',
       status: statuses.warn,
+      value: mechas[idx].id,
     })),
   ];
 
