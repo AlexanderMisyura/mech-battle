@@ -62,7 +62,7 @@ export function Verification({
         }}
       >
         <Input
-          className="eu-input mb-2 mt-1"
+          className="eu-input mb-2 mt-1 max-w-lg"
           value={input}
           onValueChange={(value) => {
             playSfx('cut');

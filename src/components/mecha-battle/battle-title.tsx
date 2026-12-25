@@ -27,9 +27,7 @@ export function BattleTitle({ result }: { result: string | null }) {
   }
 
   return (
-    <DialogTitle
-      className={cn('eu-sm-title-jp mb-2', className)}
-    >
+    <DialogTitle className={cn('eu-sm-title-jp mb-2 text-2xl', className)}>
       {title}
     </DialogTitle>
   );

@@ -18,13 +18,15 @@ function App() {
   const { isLoading, setIsLoading, error, setError, mechas, setMechas } =
     useMechaInitial();
 
-    const ctaTitle = !isLoading && !error && (
-      <div className="mb-2 text-balance">
-        To start the battle, press the button
-      </div>
-    );
-    const subtitle =
-      !isLoading && !error && `then select a mech you want to pilot on the ${webglSupport.supported ? 'map' : 'list'}`;
+  const ctaTitle = !isLoading && !error && (
+    <div className="mb-2 text-balance">
+      To start the battle, press the button
+    </div>
+  );
+  const subtitle =
+    !isLoading &&
+    !error &&
+    `then select a mech you want to pilot on the ${webglSupport.supported ? 'map' : 'list'}`;
 
   return (
     <>
@@ -84,7 +86,7 @@ function App() {
               indeterminate
               size="lg"
               tone="red"
-              label={<div className="text-2xl">CONNECTING NEURAL CORD</div>}
+              label={<div className="text-2xl text-wrap">CONNECTING NEURAL CORD</div>}
             />
           ) : (
             <MechaBattleWrapper

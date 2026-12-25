@@ -13,7 +13,7 @@ type BattleMapProps = {
 const createMarkers = (mechas: Mecha[]): EvaTopoMarker[] =>
   mechas.map((mecha) => ({
     id: mecha.id,
-    label: mecha.name,
+    label: `${mecha.name} - ${mecha.id}`,
     x: Math.random() * 1.4 - 0.7,
     z: Math.random() * 1.4 - 0.7,
   }));

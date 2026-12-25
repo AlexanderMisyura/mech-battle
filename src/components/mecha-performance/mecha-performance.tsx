@@ -58,7 +58,7 @@ export function MechaPerformance({
       </DialogTrigger>
       <DialogBackdrop className="eu-dialog-backdrop" />
       <DialogContent className="eu-dialog pointer-events-auto p-4">
-        <DialogTitle className="eu-sm-title-jp mb-2">
+        <DialogTitle className="eu-sm-title-jp mb-2 text-2xl">
           MECH PERFORMANCE
         </DialogTitle>
         <div className="eu-table-wrap max-h-[70dvh] overflow-y-auto">

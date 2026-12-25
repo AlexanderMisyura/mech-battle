@@ -92,7 +92,7 @@ export function MechaGraph({ mechas, isLoading }: MechaSystemMapProps) {
     layout: 'clusters',
     plate: {
       lines: [
-        `${length} UNITS`,
+        `${mechas.length} UNITS`,
         `test subject: ${mechas[safeCenterIndex].name}`,
       ],
     },
@@ -110,7 +110,7 @@ export function MechaGraph({ mechas, isLoading }: MechaSystemMapProps) {
       </DialogTrigger>
       <DialogBackdrop className="eu-dialog-backdrop" />
       <DialogContent className="eu-dialog pointer-events-auto p-4 w-full! max-w-4xl">
-        <DialogTitle className="eu-sm-title-jp mb-2">
+        <DialogTitle className="eu-sm-title-jp mb-2 text-2xl">
           EFFICIENCY GRAPH
         </DialogTitle>
         <EvaSystemMap
