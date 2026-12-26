@@ -109,16 +109,22 @@ export function Assistant({ mechas }: AssistantProps) {
 
             {isLoading && (
               <div className="mb-4 mt-4 tracking-widest">
-                <div className="text-center text-base mb-4 text-yellow-600">ASSISTANT</div>
-                <EvaProgress
-                  className="max-w-2xs place-self-center items-center"
-                  indeterminate
-                  size="sm"
-                  tone="red"
-                  label={
-                    <div className="text-2xl text-wrap">CONNECTING CORTEX</div>
-                  }
-                />
+                <div className="text-center text-base mb-4 text-yellow-600">
+                  ASSISTANT
+                </div>
+                <div className='flex justify-center'>
+                  <EvaProgress
+                    className="max-w-2xs items-center"
+                    indeterminate
+                    size="sm"
+                    tone="red"
+                    label={
+                      <div className="text-2xl text-wrap">
+                        CONNECTING CORTEX
+                      </div>
+                    }
+                  />
+                </div>
               </div>
             )}
 
