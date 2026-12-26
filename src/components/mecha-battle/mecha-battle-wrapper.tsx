@@ -31,7 +31,8 @@ export function MechaBattleWrapper({
           playSfx('click');
         }}
       >
-        START (SCAN THE ENVIRONMENT)
+        {/* START (SCAN THE ENVIRONMENT) */}
+        START
       </DialogTrigger>
       <DialogBackdrop className="eu-dialog-backdrop" />
       <DialogContent

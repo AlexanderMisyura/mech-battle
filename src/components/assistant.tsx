@@ -63,30 +63,10 @@ export function Assistant({ mechas }: AssistantProps) {
         className={'eu-dialog pointer-events-auto p-4 w-full! max-w-4xl'}
       >
         <DialogTitle className="eu-sm-title-jp mb-2 text-2xl">
-          NEUROMODULAR ASSISTANT
+          {/* NEUROMODULAR ASSISTANT */}
+          ASSISTANT
         </DialogTitle>
         <div>
-          {error && (
-            <div className="eu-alert" data-variant="warning" role="alert">
-              <div className="eu-alert-rail" aria-hidden />
-              <div className="eu-alert-body">
-                <div className="eu-alert-head">
-                  <span className="eu-alert-title">
-                    NEURAL LINK DISRUPTION: {error}
-                  </span>
-                </div>
-                <Button
-                  className="eu-btn"
-                  data-variant="emergency"
-                  onClick={() => window.location.reload()}
-                  title="Reload"
-                >
-                  RECONNECT
-                </Button>
-              </div>
-            </div>
-          )}
-
           <div className="p-2 bg-[#110a0b] mb-4 max-h-[70dvh] overflow-y-auto font-mono">
             {messages
               .filter((m) => m.role !== 'system')
@@ -98,7 +78,7 @@ export function Assistant({ mechas }: AssistantProps) {
                       `${msg.role === 'user' ? 'text-green-600' : 'text-yellow-600'}`,
                     )}
                   >
-                    {msg.role === 'user' ? 'PILOT' : 'ASSISTANT'}
+                    {msg.role === 'user' ? 'PLAYER' : 'ASSISTANT'}
                   </div>
 
                   <div className="leading-6 font-light text-base text-gray-300 whitespace-pre-wrap text-left">
@@ -112,7 +92,7 @@ export function Assistant({ mechas }: AssistantProps) {
                 <div className="text-center text-base mb-4 text-yellow-600">
                   ASSISTANT
                 </div>
-                <div className='flex justify-center'>
+                <div className="flex justify-center">
                   <EvaProgress
                     className="max-w-2xs items-center"
                     indeterminate
@@ -120,7 +100,8 @@ export function Assistant({ mechas }: AssistantProps) {
                     tone="red"
                     label={
                       <div className="text-2xl text-wrap">
-                        CONNECTING CORTEX
+                        {/* CONNECTING CORTEX */}
+                        THINKING...
                       </div>
                     }
                   />
@@ -153,13 +134,15 @@ export function Assistant({ mechas }: AssistantProps) {
             }}
             title="Clear conversation"
           >
-            CLEAR NEURAL LINK
+            {/* CLEAR NEURAL LINK */}
+            CLEAR CONVERSATION
           </Button>
           <DialogClose
             className="eu-btn pointer-events-auto"
             onClick={() => playSfx('click')}
           >
-            DISCONNECT
+            {/* DISCONNECT */}
+            CLOSE
           </DialogClose>
           <Button
             className="eu-btn"
@@ -170,9 +153,31 @@ export function Assistant({ mechas }: AssistantProps) {
             }}
             disabled={!input.trim() || isLoading}
           >
-            TRANSMIT
+            {/* TRANSMIT */}
+            SEND
           </Button>
         </div>
+        {error && (
+          <div className="eu-alert mt-4" data-variant="warning" role="alert">
+            <div className="eu-alert-rail" aria-hidden />
+            <div className="eu-alert-body">
+              <div className="eu-alert-head">
+                <span className="eu-alert-title">
+                  {/* NEURAL LINK DISRUPTION: {error} */}
+                  ERROR: {error}
+                </span>
+              </div>
+              <Button
+                className="eu-btn"
+                data-variant="emergency"
+                onClick={() => window.location.reload()}
+                /* title="Reload" */
+              >
+                {/* RECONNECT */}RELOAD
+              </Button>
+            </div>
+          </div>
+        )}
       </DialogContent>
     </Dialog>
   );

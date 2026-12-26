@@ -25,8 +25,8 @@ export function BattleList({
           <thead>
             <tr>
               <th>INDEX</th>
-              <th>MECH NAME</th>
-              <th>MECH ID</th>
+              <th>{/* MECH  */}NAME</th>
+              <th>{/* MECH  */}ID</th>
               <th>SELECT</th>
             </tr>
           </thead>

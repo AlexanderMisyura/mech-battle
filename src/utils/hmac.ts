@@ -23,7 +23,7 @@ export async function verifyString(
   signature: ArrayBuffer,
 ) {
   let encoded = getStringEncoding(string);
-  return await window.crypto.subtle.verify(
+  return await crypto.subtle.verify(
     'HMAC',
     key,
     signature,

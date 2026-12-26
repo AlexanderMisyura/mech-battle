@@ -6,13 +6,13 @@ import { useMechaInitial } from './hooks/use-mecha-initial';
 import { MechaGraph } from './components/mecha-graph';
 import { MechaPerformance } from './components/mecha-performance/mecha-performance';
 import { MechaBattleWrapper } from './components/mecha-battle/mecha-battle-wrapper';
-import { detectWebGL } from './utils/detect-webgl';
-import { AlertMessage } from './components/alert-message';
+// import { detectWebGL } from './utils/detect-webgl';
+// import { AlertMessage } from './components/alert-message';
 import { Assistant } from './components/assistant';
 
 setSfxEnabled(true);
 
-const webglSupport = detectWebGL();
+const webglSupport = /* detectWebGL() */ { supported: false };
 
 function App() {
   const { isLoading, setIsLoading, error, setError, mechas, setMechas } =
@@ -20,13 +20,14 @@ function App() {
 
   const ctaTitle = !isLoading && !error && (
     <div className="mb-2 text-balance">
-      To start the battle, press the button
+      To start the {/* battle */}game, press the button
     </div>
   );
   const subtitle =
     !isLoading &&
     !error &&
-    `then select a mech you want to pilot on the ${webglSupport.supported ? 'map' : 'list'}`;
+    `then select a move you want to play with on the list`;
+  // `then select a mech you want to pilot on the ${webglSupport.supported ? 'map' : 'list'}`;
 
   return (
     <>
@@ -37,15 +38,16 @@ function App() {
         alarm={{
           line: (
             <>
-              {!webglSupport.supported && (
+              {/* {!webglSupport.supported && (
                 <AlertMessage
                   messageMain="WEBGL UNAVAILABLE"
                   messageSecondary="Graphical scanner inoperative, text interface is used"
                 />
-              )}
+              )} */}
               <p className="text-lg">
-                All Mechs are effective against certain models, but vulnerable
-                to others.
+                {/* All Mechs are effective against certain models, but vulnerable
+                to others. */}
+                All moves are effective against one half of the list, but vulnerable to another half.
               </p>
             </>
           ),
@@ -86,7 +88,11 @@ function App() {
               indeterminate
               size="lg"
               tone="red"
-              label={<div className="text-2xl text-wrap">CONNECTING NEURAL CORD</div>}
+              label={
+                <div className="text-2xl text-wrap">
+                  {/* CONNECTING NEURAL CORD */}Loading...
+                </div>
+              }
             />
           ) : (
             <MechaBattleWrapper
@@ -95,7 +101,7 @@ function App() {
             />
           )
         }
-        nameplate="MECH BATTLE"
+        nameplate=/* "MECH BATTLE" */ "ROCK - PAPER - SCISSORS"
       />
     </>
   );

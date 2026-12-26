@@ -54,20 +54,20 @@ export function MechaPerformance({
         className="eu-btn pointer-events-auto eu"
         onClick={() => playSfx('click')}
       >
-        REALLOCATE MECHS PERFORMANCE
+        {/* REALLOCATE  */}MOVES
       </DialogTrigger>
       <DialogBackdrop className="eu-dialog-backdrop" />
       <DialogContent className="eu-dialog pointer-events-auto p-4">
         <DialogTitle className="eu-sm-title-jp mb-2 text-2xl">
-          MECH PERFORMANCE
+          MOVES PERFORMANCE
         </DialogTitle>
         <div className="eu-table-wrap max-h-[70dvh] overflow-y-auto">
           <table className="eu-table text-left">
             <thead>
               <tr>
                 <th>INDEX</th>
-                <th>MECH NAME</th>
-                <th>MECH ID</th>
+                <th>{/* MECH  */}NAME</th>
+                <th>{/* MECH  */}ID</th>
                 <th>SELECT</th>
               </tr>
             </thead>
@@ -122,7 +122,8 @@ export function MechaPerformance({
           <DialogClose
             title={
               mechas.some((m) => m.name === '')
-                ? 'Connected mechs are required to have a name'
+                // ? 'Connected mechs are required to have a name'
+                ? 'Moves are required to have a name'
                 : ''
             }
             disabled={mechas.some((m) => m.name === '')}
@@ -134,7 +135,8 @@ export function MechaPerformance({
           <Button
             title={
               mechas.length >= MECHA_MAX_UNITS
-                ? 'Neural connections maximum reached'
+                // ? 'Neural connections maximum reached'
+                ? 'Moves maximum reached'
                 : ''
             }
             disabled={isLoading || mechas.length >= MECHA_MAX_UNITS}
@@ -145,14 +147,17 @@ export function MechaPerformance({
               addMechaPair();
             }}
           >
-            LINK PAIR
+            {/* LINK PAIR */}
+            ADD 2 MOVES
           </Button>
           <Button
             title={
               mechas.length - selected.length < MECHA_MIN_UNITS
-                ? '3 is the minimum number of linked mechs'
+                // ? '3 is the minimum number of linked mechs'
+                ? '3 is the minimum number of moves'
                 : selected.length % 2 !== 0
-                  ? 'The number of mechs to be unlinked must be a multiple of two'
+                  // ? 'The number of mechs to be unlinked must be a multiple of two'
+                  ? 'The number of moves to be removed must be a multiple of two'
                   : ''
             }
             disabled={
@@ -171,7 +176,8 @@ export function MechaPerformance({
               setSelected([]);
             }}
           >
-            UNLINK SELECTED
+            {/* UNLINK SELECTED */}
+            REMOVE SELECTED
           </Button>
         </div>
       </DialogContent>

@@ -106,7 +106,7 @@ export function MechaGraph({ mechas, isLoading }: MechaSystemMapProps) {
         onClick={() => playSfx('click')}
         disabled={isLoading || mechas.length <= 0}
       >
-        REVIEW EFFICIENCY GRAPH
+        {/* REVIEW  */}EFFICIENCY GRAPH
       </DialogTrigger>
       <DialogBackdrop className="eu-dialog-backdrop" />
       <DialogContent className="eu-dialog pointer-events-auto p-4 w-full! max-w-4xl">

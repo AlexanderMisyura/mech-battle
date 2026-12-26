@@ -1,6 +1,6 @@
-# Mech Battle application
+# Rock Paper Scissors application
 
-An expanded variation of the rock-paper-scissors game set in a world of mechs. The pilot can add or remove mechs, as well as change their order, thereby determining which mech defeats another.
+An expanded variation of the rock-paper-scissors game<!--  set in a world of mechs -->. The <!-- pilot -->player can add or remove <!-- mechs -->moves, as well as change their order, thereby determining which <!-- mech -->move defeats another.
 
 ## Tech Stack
 

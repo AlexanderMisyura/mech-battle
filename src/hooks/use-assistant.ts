@@ -9,7 +9,7 @@ import {
 import { LLM_API_KEY } from '../config';
 import { loadHistory, saveHistory } from '../utils/store-messages';
 
-const ERROR_MESSAGE = 'Pilot, neural link unstable. Retry command.';
+const ERROR_MESSAGE = /* 'Pilot, neural link unstable. Retry command.' */'Can\'t connect';
 
 type UseAssistantReturn = {
   messages: ChatMessage[];
@@ -26,8 +26,10 @@ function buildMechContext(mechas: Mecha[]): string {
     .map((mecha, i) => `  [${i}] ${mecha.name} (ID: ${mecha.id})`)
     .join('\n');
 
-  return `CURRENT MECH ARRAY (${mechas.length} mechs, odd count confirmed):\n${mechList}\n\n
-Note: The combat matrix is cyclic. Each mech is effective against one other type and vulnerable to one other type. The pilot can rearrange, rename, and add/remove mechs (keeping odd count, minimum 3).`;
+//   return `CURRENT MECH ARRAY (${mechas.length} mechs, odd count confirmed):\n${mechList}\n\n
+// Note: The combat matrix is cyclic. Each mech is effective against one other type and vulnerable to one other type. The pilot can rearrange, rename, and add/remove mechs (keeping odd count, minimum 3).`;
+    return `CURRENT MOVES ARRAY (${mechas.length} moves):\n${mechList}\n\n
+Note: The moves list is cyclic. Each move is effective against one half of others and vulnerable to another half. The player can rearrange, rename, and add/remove moves (keeping odd count, minimum 3).`;
 }
 
 export function useAssistant(): UseAssistantReturn {

@@ -21,7 +21,7 @@ export function BattleTitle({ result }: { result: string | null }) {
       break;
 
     default:
-      title = 'SIMULATION STARTED';
+      title = /* 'SIMULATION STARTED' */ '';
       className = '';
       break;
   }

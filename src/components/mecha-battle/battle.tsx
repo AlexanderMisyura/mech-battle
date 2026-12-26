@@ -5,7 +5,7 @@ import { playSfx } from '@/components/evangelion/sfx';
 import { DialogClose } from '@ui-sdk/react/dialog';
 import { Button } from '@ui-sdk/react/button';
 import { useGenerateHMAC } from '../../hooks/use-generate-hmac';
-import { BattleMap } from './battle-map';
+// import { BattleMap } from './battle-map';
 import { BattleList } from './battle-list';
 import { getBattleResult } from '../../utils/calculate-effectiveness';
 import { BattleConfirmFooter } from './battle-confirm-footer';
@@ -52,7 +52,7 @@ export function Battle({
   };
 
   if (isGenerating) {
-    return <div className="text-center py-8">INITIALIZING...</div>;
+    return <div className="text-center py-8">{/* INITIALIZING... */}LOADING...</div>;
   }
 
 
@@ -69,13 +69,14 @@ export function Battle({
       <div>
         {!result && (
           <div className="text-lg">
-            SELECT YOUR MECH ON THE {isWebGLSupported ? 'MAP' : 'LIST'}
+            {/* SELECT YOUR MECH ON THE {isWebGLSupported ? 'MAP' : 'LIST'} */}
+            SELECT YOUR MOVE ON THE LIST
           </div>
         )}
       </div>
-      {isWebGLSupported && !result && (
+      {/* {isWebGLSupported && !result && (
         <BattleMap mechas={mechas} setPilotMechId={setPilotMechId} />
-      )}
+      )} */}
       {!isWebGLSupported && !result && (
         <BattleList mechas={mechas} setPilotMechId={setPilotMechId} />
       )}
