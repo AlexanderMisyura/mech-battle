@@ -34,11 +34,7 @@ export function Verification({
       verificationMessage = <div className="text-red-500">INVALID</div>;
       break;
     default:
-      verificationMessage = (
-        <div>
-          Please, verify opponent's ID choice to ensure the game was fair.
-        </div>
-      );
+      verificationMessage = '';
       break;
   }
 
@@ -46,11 +42,11 @@ export function Verification({
 
   return (
     <>
-      <div className="text-lg">
+      <div className="text-lg text-gray-300">
         Your choice was <span className="text-gray-400">{pilotMech.name}</span>{' '}
         with ID <span className="text-gray-400">{pilotMechId}</span>
       </div>
-      <div className="text-lg">
+      <div className="text-lg text-gray-300">
         Your opponent's choice was{' '}
         <span className="text-gray-400">{opponentMech.name}</span> with ID{' '}
         <span className="text-gray-400">{opponentMechId}</span>
@@ -64,6 +60,7 @@ export function Verification({
         <Input
           className="eu-input mb-2 mt-1 max-w-lg"
           value={input}
+          placeholder="Fill in the ID you want to verify"
           onValueChange={(value) => {
             playSfx('cut');
             setVerificationInput(value);
@@ -71,6 +68,19 @@ export function Verification({
         />
       </form>
       {verificationMessage}
+      <div className="text-base text-gray-300">
+        <p>
+          Please, verify the opponent's ID choice to ensure the game was fair.
+        </p>
+        <p>
+          The signature will be reevaluated using the same initial key and the value
+          above.
+        </p>
+        <p>
+          Then make sure the original signature and the reevaluated one are the
+          same.
+        </p>
+      </div>
     </>
   );
 }

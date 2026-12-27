@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import type { Mecha, VerificationState } from '../../types/mecha';
-import { getRandomMechaId, verifyString } from '../../utils/hmac';
+import { getRandomMechaId, signString, verifyString } from '../../utils/hmac';
 import { playSfx } from '@/components/evangelion/sfx';
 import { DialogClose } from '@ui-sdk/react/dialog';
 import { Button } from '@ui-sdk/react/button';
@@ -12,6 +12,7 @@ import { BattleConfirmFooter } from './battle-confirm-footer';
 import { cn } from 'cn';
 import { BattleTitle } from './battle-title';
 import { Verification } from './verification';
+import { BattleHeader } from './battle-header';
 
 type BattlePhaseProps = {
   mechas: Mecha[];
@@ -32,6 +33,12 @@ export function Battle({
   const [verificationInput, setVerificationInput] = useState(opponentMechId);
   const [verification, setVerification] =
     useState<VerificationState>('indeterminate');
+  const [reEvaluatedSign, setReEvaluatedSign] = useState<ArrayBuffer | null>(
+    null,
+  );
+  const [reEvaluatedBuff, setReEvaluatedBuff] = useState<Uint8Array | null>(
+    null,
+  );
 
   const confirmResult = () => {
     if (!pilotMechId) return;
@@ -47,6 +54,12 @@ export function Battle({
 
   const verify = async () => {
     if (!key || !signature) return;
+    const { signature: reEvaluatedSign, buffer: reEvaluatedBuff } =
+      await signString(key, verificationInput);
+
+    setReEvaluatedSign(reEvaluatedSign);
+    setReEvaluatedBuff(reEvaluatedBuff);
+
     const isVerified = await verifyString(key, verificationInput, signature);
     setVerification(isVerified ? 'valid' : 'invalid');
   };
@@ -55,17 +68,17 @@ export function Battle({
     return <div className="text-center py-8">INITIALIZING...</div>;
   }
 
-
   return (
     <>
       <BattleTitle result={result} />
-      <p className="text-xs text-gray-400 font-mono text-balance">
-        Your opponent's choice has been encoded and signed with an HMAC key.
-        Signature:
-      </p>
-      <p className="text-xs text-gray-400 font-mono">
-        {signature && `${buffer}...[${signature.byteLength} bytes total]`}
-      </p>
+      {signature && buffer && (
+        <BattleHeader
+          signature={signature}
+          buffer={buffer}
+          reEvaluatedSign={reEvaluatedSign}
+          reEvaluatedBuff={reEvaluatedBuff}
+        />
+      )}
       <div>
         {!result && (
           <div className="text-lg">

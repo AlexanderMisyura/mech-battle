@@ -13,15 +13,14 @@ export function BattleList({
 }: BattleListProps) {
   return (
     <RadioGroup
-      style={{ maxWidth: 'inherit' }}
       onValueChange={(id) => {
         playSfx('select');
         setPilotMechId(id);
       }}
-      className="eu-radio-group"
+      className="eu-radio-group place-self-center"
     >
       <div className="eu-table-wrap max-h-[70dvh] overflow-y-auto mt-2">
-        <table className="eu-table text-left">
+        <table className="eu-table text-left w-full">
           <thead>
             <tr>
               <th>INDEX</th>

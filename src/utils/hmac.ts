@@ -13,7 +13,7 @@ export async function signString(key: CryptoKey, value: string) {
   let encoded = getStringEncoding(value);
   const signature = await crypto.subtle.sign('HMAC', key, encoded);
 
-  const buffer = new Uint8Array(signature, 0, 5);
+  const buffer = new Uint8Array(signature, 0, signature.byteLength);
   return { signature, buffer };
 }
 

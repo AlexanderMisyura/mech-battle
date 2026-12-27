@@ -135,7 +135,7 @@ export function Assistant({ mechas }: AssistantProps) {
             className="eu-input mb-4 max-w-lg"
             value={input}
             onValueChange={(value) => {
-              playSfx('click');
+              playSfx('cut');
               setInput(value);
             }}
             onKeyDown={handleKeyDown}
