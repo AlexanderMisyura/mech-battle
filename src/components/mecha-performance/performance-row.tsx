@@ -34,7 +34,7 @@ export function PerformanceRow({
       <td>{index}</td>
       <td>
         <Input
-          placeholder=/* "ENTER ACCESS CODE..." */"ENTER MOVE NAME..."
+          placeholder="ENTER NAME..."
           className="eu-input"
           value={mecha.name}
           required={true}
