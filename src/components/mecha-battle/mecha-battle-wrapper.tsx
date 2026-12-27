@@ -37,7 +37,7 @@ export function MechaBattleWrapper({
       <DialogBackdrop className="eu-dialog-backdrop" />
       <DialogContent
         className={cn(
-          'eu-dialog pointer-events-auto p-4 max-w-fit w-full!',
+          'eu-dialog pointer-events-auto p-4 max-w-fit w-full! flex flex-col',
           isWebGLSupported && 'max-w-4xl',
         )}
       >
