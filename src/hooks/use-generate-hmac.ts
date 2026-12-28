@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
-import { generateKey, signString } from '../utils/hmac';
+import { exportKey, generateKey, signString } from '../utils/hmac';
 
 export function useGenerateHMAC(string: string) {
   const [isGenerating, setIsGenerating] = useState<boolean>(false);
-  const [key, setKey] = useState<CryptoKey | null>(null);
+  const [rawKey, setRawKey] = useState<Uint8Array | null>(null);
   const [buffer, setBuffer] = useState<Uint8Array | null>(null);
   const [signature, setSignature] = useState<ArrayBuffer | null>(null);
 
@@ -21,9 +21,10 @@ export function useGenerateHMAC(string: string) {
       try {
         const key = await generateKey();
         const { signature, buffer } = await signString(key, string);
+        const rawKey = await exportKey(key);
 
         if (!cancelled) {
-          setKey(key);
+          setRawKey(rawKey);
           setSignature(signature);
           setBuffer(buffer);
         }
@@ -48,8 +49,8 @@ export function useGenerateHMAC(string: string) {
   return {
     isGenerating,
     setIsGenerating,
-    key,
-    setKey,
+    rawKey,
+    setRawKey,
     buffer,
     setBuffer,
     signature,
