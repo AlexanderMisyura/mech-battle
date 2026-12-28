@@ -198,16 +198,14 @@ GAME RESULTS (After CONFIRM):
   - "Your choice was [NAME] with ID [ID]"
   - "Your opponent's choice was [NAME] with ID [ID]"
 - Verification Phase:
-  - Input Field: Pre-filled with the opponent's move ID. Allows entering other values to check them, processing other values will resolve with INVALID indication.
-  - Status Text: "Please, verify opponent's ID choice to ensure the game was fair."
-  - VERIFY Button: Checks the entered ID against the pre-computed HMAC.
-    - If correct: Text turns green "VALID".
-    - If incorrect: Text indicates red "INVALID".
-  - CLOSE Button: Closes the game dialog window.
+  - Reveals the raw HMAC key in hexadecimal and the exact opponent mech ID.
+  - Instructions explain how to calculate HMAC-SHA-512 in a third-party calculator.
+  - The calculated signature must exactly match the full commitment shown before selection.
+  - CLOSE Button: Closes the window to start a new battle.
 
 ## FAIRNESS & HMAC
 
-The opponent's move is chosen BEFORE the player selects. The choice is hashed locally in the browser with a secret key (HMAC) to prevent cheating. The player can verify the hash after both choices are revealed by entering the opponent's move NAME and ID in the verification field.
+The opponent's move is chosen BEFORE the player selects. The choice is hashed locally in the browser with a secret key (HMAC) to prevent cheating. After the result is determined, the key and the opponent's move are revealed, and the player can verify the hash with a third-party calculator.
 
 ### Game Rules
 The game is a variation of Rock-Paper-Scissors with an arbitrary odd number of moves (starting with 3).

@@ -1,7 +1,15 @@
 import type { Mecha } from '../types/mecha';
 
 export function random(min: number, max: number): number {
-  return Math.floor(Math.random() * (max - min + 1)) + min;
+  const range = max - min + 1;
+  const limit = Math.floor(0x100000000 / range) * range;
+  const randomValue = new Uint32Array(1);
+
+  do {
+    crypto.getRandomValues(randomValue);
+  } while (randomValue[0] >= limit);
+
+  return min + (randomValue[0] % range);
 }
 
 export function getRandomMechaId(mechas: Mecha[]): string {
@@ -17,17 +25,14 @@ export async function signString(key: CryptoKey, value: string) {
   return { signature, buffer };
 }
 
-export async function verifyString(
-  key: CryptoKey,
-  string: string,
-  signature: ArrayBuffer,
-) {
-  let encoded = getStringEncoding(string);
-  return await crypto.subtle.verify(
-    'HMAC',
-    key,
-    signature,
-    encoded,
+export async function exportKey(key: CryptoKey) {
+  const rawKey = await crypto.subtle.exportKey('raw', key);
+  return new Uint8Array(rawKey);
+}
+
+export function bytesToHex(bytes: Uint8Array) {
+  return Array.from(bytes, (byte) => byte.toString(16).padStart(2, '0')).join(
+    '',
   );
 }
 

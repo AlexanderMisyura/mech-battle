@@ -1,9 +1,8 @@
 import { useState } from 'react';
-import type { Mecha, VerificationState } from '../../types/mecha';
-import { getRandomMechaId, signString, verifyString } from '../../utils/hmac';
+import type { Mecha } from '../../types/mecha';
+import { getRandomMechaId } from '../../utils/hmac';
 import { playSfx } from '@/components/evangelion/sfx';
 import { DialogClose } from '@ui-sdk/react/dialog';
-import { Button } from '@ui-sdk/react/button';
 import { useGenerateHMAC } from '../../hooks/use-generate-hmac';
 // import { BattleMap } from './battle-map';
 import { BattleList } from './battle-list';
@@ -27,18 +26,9 @@ export function Battle({
 }: BattlePhaseProps) {
   const [opponentMechId] = useState<string>(() => getRandomMechaId(mechas));
   const [pilotMechId, setPilotMechId] = useState<string | null>(null);
-  const { isGenerating, key, buffer, signature } =
+  const { isGenerating, rawKey, buffer, signature } =
     useGenerateHMAC(opponentMechId);
   const [result, setResult] = useState<string | null>(null);
-  const [verificationInput, setVerificationInput] = useState(opponentMechId);
-  const [verification, setVerification] =
-    useState<VerificationState>('indeterminate');
-  const [reEvaluatedSign, setReEvaluatedSign] = useState<ArrayBuffer | null>(
-    null,
-  );
-  const [reEvaluatedBuff, setReEvaluatedBuff] = useState<Uint8Array | null>(
-    null,
-  );
 
   const confirmResult = () => {
     if (!pilotMechId) return;
@@ -52,18 +42,6 @@ export function Battle({
     setResult(battleResult);
   };
 
-  const verify = async () => {
-    if (!key || !signature) return;
-    const { signature: reEvaluatedSign, buffer: reEvaluatedBuff } =
-      await signString(key, verificationInput);
-
-    setReEvaluatedSign(reEvaluatedSign);
-    setReEvaluatedBuff(reEvaluatedBuff);
-
-    const isVerified = await verifyString(key, verificationInput, signature);
-    setVerification(isVerified ? 'valid' : 'invalid');
-  };
-
   if (isGenerating) {
     return <div className="text-center py-8">{/* INITIALIZING... */}LOADING...</div>;
   }
@@ -72,12 +50,7 @@ export function Battle({
     <>
       <BattleTitle result={result} />
       {signature && buffer && (
-        <BattleHeader
-          signature={signature}
-          buffer={buffer}
-          reEvaluatedSign={reEvaluatedSign}
-          reEvaluatedBuff={reEvaluatedBuff}
-        />
+        <BattleHeader buffer={buffer} />
       )}
       <div>
         {!result && (
@@ -98,10 +71,7 @@ export function Battle({
           opponentMechId={opponentMechId}
           pilotMechId={pilotMechId}
           mechas={mechas}
-          input={verificationInput}
-          verification={verification}
-          setVerificationInput={setVerificationInput}
-          verify={verify}
+          rawKey={rawKey}
         />
       )}
       <div
@@ -127,11 +97,6 @@ export function Battle({
             onConfirm={confirmResult}
             pilotMechId={pilotMechId}
           />
-        )}
-        {result && (
-          <Button className="eu-btn" onClick={verify}>
-            VERIFY
-          </Button>
         )}
       </div>
     </>
