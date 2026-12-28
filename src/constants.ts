@@ -99,7 +99,7 @@ BOTTOM PANEL:
 - Selection Prompt: "then select a mech you want to pilot on the map" (or "on the list" if WebGL is unavailable).
 
 BATTLE SIMULATION WINDOW (Opens after START):
-- Header: "Your opponent's choice has been encoded and signed with an HMAC key. Signature:" followed by a byte string (e.g., 179, 81, 222... [64 bytes total]). This proves the opponent chose before you.
+- Header: "Your opponent's choice commitment (HMAC-SHA-512):" followed by the full signature in hexadecimal. The commitment is shown before the pilot selects a mech.
 
 - WebGL Available (3D Map):
   - An interactive 3D map displays mech markers with names, IDs, and coordinates (X, Y from -1 to 1).
@@ -120,16 +120,14 @@ BATTLE RESULTS (After CONFIRM):
   - "Your choice was [NAME] with ID [ID]"
   - "Your opponent's choice was [NAME] with ID [ID]"
 - Verification Phase:
-  - Input Field: Allows entering the opponent's mech ID.
-  - Status Text: "Please, verify opponent's ID choice to ensure the game was fair."
-  - VERIFY Button: Checks the entered ID against the pre-computed HMAC.
-    - If correct: Text turns green "VALID".
-    - If incorrect: Text indicates "INVALID".
+  - Reveals the raw HMAC key in hexadecimal and the exact opponent mech ID.
+  - Instructions explain how to calculate HMAC-SHA-512 in a third-party calculator.
+  - The calculated signature must exactly match the full commitment shown before selection.
   - CLOSE Button: Closes the window to start a new battle.
 
 ## FAIRNESS & HMAC
 
-The opponent's mech is chosen BEFORE the pilot selects. The choice is hashed with a secret key (HMAC) to prevent cheating. The pilot can verify the hash after both choices are revealed by entering the opponent's mech ID in the verification field.
+The opponent's mech is chosen BEFORE the pilot selects. The app commits to the choice by calculating HMAC-SHA-512 with a secret key. After the pilot selects, the app reveals the raw key and opponent mech ID so the pilot can independently recalculate the signature with a third-party calculator and compare it with the original commitment.
 
 ## CRITICAL RULES
 
